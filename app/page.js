@@ -8,6 +8,7 @@ import TrainersSection from "./components/TrainersSection";
 import TestimonialsSection from "./components/TestimonialsSection";
 import BlogSection from "./components/BlogSection";
 import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
         <BlogSection />
       </main>
       <Footer />
+      <ScrollToTop />
     </div>
   );
 }

@@ -25,8 +25,12 @@ const TRAINERS = [
 
 export default function TrainersSection() {
   return (
-    <section id="trainers" className="bg-white py-20 md:py-24">
-      <div className="mx-auto max-w-5xl px-6">
+    <section id="trainers" className="relative overflow-hidden bg-white py-20 md:py-24">
+      {/* Subtle background pattern & soft glows */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:28px_28px] opacity-35" />
+      <div className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-[#7A68EE]/10 blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-[#FBCAD2]/25 blur-3xl" />
+      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <Reveal className="mx-auto max-w-xl text-center">
           <h2 className="text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
             Our Trainers
@@ -52,11 +56,11 @@ export default function TrainersSection() {
                   />
 
                   {/* Overlapping Purple Nameplate */}
-                  <div className="relative z-20 -mb-4 w-[86%] rounded-xl bg-gradient-to-r from-[#7B69EE] to-[#8C7CF6] px-4 py-2.5 text-center text-white shadow-lg shadow-[#7A68EE]/25 transition-transform duration-300 group-hover:-translate-y-1">
+                  <div className="relative z-20 -mb-4 w-[86%] rounded-xl bg-gradient-to-r from-[#fdfdfd] to-[#8C7CF6] px-4 py-2.5 text-center text-black shadow-lg shadow-[#7A68EE]/25 transition-transform duration-300 group-hover:-translate-y-1">
                     <div className="text-sm font-bold leading-tight">
                       {trainer.name}
                     </div>
-                    <div className="mt-0.5 text-[11px] font-medium text-white/85">
+                    <div className="mt-0.5 text-[11px] font-medium text-black ">
                       {trainer.role}
                     </div>
                   </div>

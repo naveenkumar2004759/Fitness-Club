@@ -4,7 +4,7 @@ import { AwardIcon, ShieldCheckIcon } from "./Icons";
 export default function AboutStepsSection() {
   return (
     <section id="about" className="py-8">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <Reveal>
           <div className="relative overflow-hidden rounded-[28px] bg-[#ECEAF6] p-8 sm:p-12 lg:p-14">
           {/* Decorative top-left circle */}

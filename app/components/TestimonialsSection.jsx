@@ -30,8 +30,11 @@ const TESTIMONIALS = [
 
 export default function TestimonialsSection() {
   return (
-    <section className="bg-white py-16 md:py-20">
-      <div className="mx-auto max-w-6xl px-6">
+    <section className="relative overflow-hidden bg-[#FAFAFC] py-16 md:py-20">
+      {/* Soft ambient background accents */}
+      <div className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#FFE4B2]/30 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-[#BCEFD0]/30 blur-3xl" />
+      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <Reveal className="mx-auto max-w-xl text-center">
           <h2 className="text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
             Testimonial

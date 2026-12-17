@@ -15,7 +15,7 @@ const TOPICS = [
 export default function BlogSection() {
   return (
     <section id="blog" className="bg-white py-20 md:py-24">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         {/* Header row */}
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
