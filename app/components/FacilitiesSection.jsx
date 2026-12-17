@@ -54,7 +54,7 @@ export default function FacilitiesSection() {
       <div className="pointer-events-none absolute -top-20 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[#7A68EE]/[0.06] blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 right-0 h-72 w-72 rounded-full bg-[#D7F19E]/20 blur-3xl" />
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-        <Reveal className="mx-auto max-w-xl text-center">
+        <Reveal className="max-w-xl text-left">
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7A68EE]">
             What We Offer
           </p>

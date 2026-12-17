@@ -4,7 +4,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative mt-[40px] flex min-h-screen items-center overflow-hidden bg-gradient-to-b from-[#EBF3FE] via-[#F4F8FF] to-white pt-16 pb-20 md:pt-20 md:pb-24"
+      className="relative mt-[40px] flex items-center overflow-hidden bg-gradient-to-b from-[#EBF3FE] via-[#F4F8FF] to-white py-14 md:py-20 lg:min-h-screen lg:pt-20 lg:pb-24"
     >
       {/* Layered Background Design */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#2563EB_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.06]" />
@@ -140,7 +140,7 @@ export default function HeroSection() {
           </div>
 
           {/* Overlapping Smartwatch Mini Photo Card (Top-Right) */}
-          <div className="animate-float absolute -top-5 -right-2 sm:-right-6 z-20 hidden sm:block w-40 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-2xl shadow-slate-900/15 rotate-3 transition-transform duration-300 hover:rotate-0">
+          <div className="animate-float absolute -top-4 right-2 lg:-right-6 z-20 hidden sm:block w-36 lg:w-40 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-2xl shadow-slate-900/15 rotate-3 transition-transform duration-300 hover:rotate-0">
             <img
               src="/images/service-watch.jpg"
               alt="Smartwatch tracking live workout"
