@@ -1,8 +1,48 @@
-import { promises as fs } from "fs";
-import path from "path";
 import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
+import { getMongoClient } from "@/lib/mongodb";
 
-const DATA_FILE = path.join(process.cwd(), "data", "contacts.json");
+function escapeHtml(str) {
+  return str
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+async function sendNotificationEmail({ name, email, message }) {
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  const to = process.env.CONTACT_RECEIVER_EMAIL || user;
+
+  if (!user || !pass || !to || pass === "your-16-char-app-password") {
+    return false;
+  }
+
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: { user, pass },
+  });
+
+  await transporter.sendMail({
+    from: `"FITNEZZ Contact" <${user}>`,
+    to,
+    replyTo: email,
+    subject: `New Contact Message from ${name}`,
+    text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 560px; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
+        <h2 style="margin: 0 0 12px; color: #1e3a8a;">New FITNEZZ Contact Message</h2>
+        <p style="margin: 6px 0;"><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p style="margin: 6px 0;"><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <div style="margin-top: 14px; padding: 12px; background: #f8fafc; border-radius: 8px; white-space: pre-wrap;">${escapeHtml(message)}</div>
+      </div>
+    `,
+  });
+
+  return true;
+}
 
 export async function POST(request) {
   try {
@@ -18,32 +58,34 @@ export async function POST(request) {
       );
     }
 
-    await fs.mkdir(path.dirname(DATA_FILE), { recursive: true });
+    const client = await getMongoClient();
+    const dbName = process.env.MONGODB_DB || "fitnezz";
+    const db = client.db(dbName);
 
-    let existing = [];
-    try {
-      const raw = await fs.readFile(DATA_FILE, "utf8");
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) existing = parsed;
-    } catch {
-      existing = [];
-    }
-
-    const entry = {
-      id: Date.now(),
+    const doc = {
       name,
       email,
       message,
-      createdAt: new Date().toISOString(),
+      createdAt: new Date(),
     };
 
-    existing.push(entry);
-    await fs.writeFile(DATA_FILE, JSON.stringify(existing, null, 2), "utf8");
+    const result = await db.collection("contacts").insertOne(doc);
 
-    return NextResponse.json({ ok: true, entry }, { status: 201 });
-  } catch {
+    let emailSent = false;
+    try {
+      emailSent = await sendNotificationEmail({ name, email, message });
+    } catch (mailErr) {
+      console.error("Failed to send contact notification email:", mailErr);
+    }
+
     return NextResponse.json(
-      { error: "Failed to save contact message." },
+      { ok: true, id: result.insertedId.toString(), entry: doc, emailSent },
+      { status: 201 }
+    );
+  } catch (err) {
+    console.error("MongoDB contact insert failed:", err);
+    return NextResponse.json(
+      { error: "Failed to save contact message to database." },
       { status: 500 }
     );
   }
