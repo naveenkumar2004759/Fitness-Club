@@ -31,7 +31,7 @@ export default function BlogSection() {
         </div>
 
         {/* Featured Wide Top Card */}
-        <Reveal>
+        <Reveal effect="zoom-in">
           <div className="group relative mt-6 overflow-hidden rounded-3xl">
             <img
               src="/images/blog-featured.jpg"
@@ -56,7 +56,7 @@ export default function BlogSection() {
         {/* 2x2 Bento Grid */}
         <div className="mt-5 grid gap-5 md:grid-cols-2">
           {/* Row 1 Left: Pastel Lime Green Card */}
-          <Reveal delay={60}>
+          <Reveal delay={60} effect="fade-right">
             <div className="flex h-[410px] flex-col justify-between rounded-3xl bg-[#DCF39E] p-8 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.01]">
               <div>
                 <h3 className="text-xl font-extrabold uppercase leading-[1.15] text-[#111827] sm:text-2xl">
@@ -95,7 +95,7 @@ export default function BlogSection() {
           </Reveal>
 
           {/* Row 1 Right: Sky-Blue Running Card */}
-          <Reveal delay={120}>
+          <Reveal delay={120} effect="fade-left">
             <div className="group relative h-[410px] overflow-hidden rounded-3xl bg-[#B9D7E8] transition-transform duration-300 hover:-translate-y-1 hover:scale-[1.01]">
               <img
                 src="/images/blog-running.jpg"

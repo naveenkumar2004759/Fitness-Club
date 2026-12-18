@@ -5,7 +5,7 @@ export default function AboutStepsSection() {
   return (
     <section id="about" className="pt-14 pb-10">
       <div className="mx-auto max-w-[1260px] px-5 sm:px-8 lg:px-12">
-        <Reveal>
+        <Reveal effect="zoom-in">
           <div className="relative mx-auto max-w-[1260px] rounded-[32px] bg-[#E5E2F4] p-8 sm:p-12 lg:p-16">
             {/* Decorative floating circles */}
             <div className="pointer-events-none -top-9 -left-9 absolute h-20 w-20 rounded-full bg-[#DFDCF0]/85" />

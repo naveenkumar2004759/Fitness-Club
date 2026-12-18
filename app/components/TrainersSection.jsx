@@ -41,7 +41,7 @@ export default function TrainersSection() {
         {/* 2x2 Trainer Arch Grid */}
         <div className="mx-auto mt-12 grid max-w-5xl gap-x-12 gap-y-14 sm:grid-cols-2">
           {TRAINERS.map((trainer, idx) => (
-            <Reveal key={trainer.name} delay={idx * 80}>
+            <Reveal key={trainer.name} delay={idx * 90} effect="zoom-up">
               <div className="group relative flex flex-col items-center">
                 {/* Lavender Arch Frame */}
                 <div className="relative flex h-80 sm:h-[340px] w-full max-w-[400px] items-end justify-center overflow-hidden rounded-t-full border border-[#E6E1F9] bg-white pt-4 transition-transform duration-300 group-hover:scale-[1.02]">

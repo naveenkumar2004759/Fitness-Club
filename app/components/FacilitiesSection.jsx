@@ -76,7 +76,8 @@ export default function FacilitiesSection() {
           {FACILITIES.map(({ title, description, tint, Icon }, idx) => (
             <Reveal
               key={title}
-              delay={idx * 70}
+              delay={idx * 90}
+              effect="zoom-up"
               className={idx === 1 || idx === 4 ? "lg:translate-y-4" : ""}
             >
               <div className="group relative h-full overflow-hidden rounded-3xl border border-slate-100 bg-white p-8 sm:p-9 shadow-[0_10px_35px_rgb(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl">

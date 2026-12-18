@@ -5,7 +5,7 @@ export default function ClubBannerSection() {
   return (
     <section className="py-6">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-        <Reveal>
+        <Reveal effect="zoom-in">
           <div className="relative mx-auto max-w-[1260px] overflow-hidden rounded-[28px] bg-[#070B19] p-8 sm:p-12 lg:p-14 text-white shadow-2xl">
             {/* Ambient radial blue glow */}
             <div className="pointer-events-none absolute -bottom-28 left-1/3 h-80 w-80 rounded-full bg-[#1D4ED8]/30 blur-3xl" />

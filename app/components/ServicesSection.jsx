@@ -45,7 +45,7 @@ export default function ServicesSection() {
         {/* 4 Pastel Vertical Cards */}
         <div className="mx-auto mt-12 grid max-w-[1260px] gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((service, idx) => (
-            <Reveal key={service.title} delay={idx * 80}>
+            <Reveal key={service.title} delay={idx * 90} effect="zoom-up">
               <a
                 href="#contact"
                 className={`group relative flex h-[390px] flex-col justify-between overflow-hidden rounded-2xl ${service.bg} transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl`}

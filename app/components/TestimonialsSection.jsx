@@ -46,7 +46,7 @@ export default function TestimonialsSection() {
         {/* 3 Pastel Vertical Cards */}
         <div className="mx-auto mt-12 grid max-w-[1260px] gap-8 md:grid-cols-3">
           {TESTIMONIALS.map((item, idx) => (
-            <Reveal key={item.name} delay={idx * 90}>
+            <Reveal key={item.name} delay={idx * 100} effect="zoom-up">
               <div
                 className={`group relative flex h-full flex-col items-center justify-between overflow-hidden rounded-3xl ${item.bg} px-8 pt-12 pb-10 text-center shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl`}
               >
