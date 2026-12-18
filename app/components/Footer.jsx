@@ -38,49 +38,56 @@ export default function Footer() {
   }
 
   return (
-    <footer id="contact" className="bg-[#0A0D1A] text-slate-300 pt-16 pb-8">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
-          {/* Brand + Address + Map Column */}
+    <footer
+      id="contact"
+      className="relative overflow-hidden bg-[#090A0F] text-slate-400 pt-20 pb-10"
+    >
+      {/* Subtle purple radial glow (bottom-right) & faint dot texture */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_75%,rgba(180,105,201,0.18),transparent_55%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:22px_22px] opacity-30" />
+
+      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
+          {/* Column 1: Brand + Live Status Card + Social Pills */}
           <div className="lg:col-span-4">
             <a
               href="#home"
-              className="flex items-center gap-2 text-white font-extrabold tracking-wider text-lg"
+              className="inline-block text-2xl font-extrabold uppercase tracking-[0.22em] text-white"
             >
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#7A68EE] text-white text-xs font-black">
-                F
-              </span>
-              <span>FITNEZZ</span>
+              FITBEGIN
             </a>
-            <p className="mt-4 max-w-xs text-xs leading-relaxed text-slate-400">
-              Your everyday destination for strength, conditioning, mindfulness,
-              and sustainable fitness results.
+
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-slate-400">
+              Curated workouts, modern studios, certified coaches—engineered for
+              bold, confident athletes.
             </p>
 
-            <div className="mt-5 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-xs text-slate-300">
-              124 Wellness Avenue, Suite 200
-              <br />
-              Open Daily: 5:30 AM – 10:30 PM
+            {/* Live Status Card */}
+            <div className="mt-7 flex max-w-[270px] items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 backdrop-blur-sm">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#B469C9]/60">
+                <span className="h-2 w-2 rounded-full bg-[#B469C9]" />
+              </span>
+              <div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                  Live Club Status
+                </div>
+                <div className="mt-0.5 text-sm font-bold text-[#B469C9] leading-tight">
+                  12+ studios
+                </div>
+                <div className="text-sm font-bold text-white leading-tight">
+                  active now
+                </div>
+              </div>
             </div>
 
-            {/* Embedded Map below Address */}
-            <div className="mt-3 overflow-hidden rounded-xl border border-white/10 bg-white/5">
-              <iframe
-                title="FITNEZZ Club Location Map"
-                src="https://maps.google.com/maps?q=Chennai%20Fitness%20Studio&t=&z=13&ie=UTF8&iwloc=&output=embed"
-                className="h-36 w-full border-0 grayscale-[20%] contrast-110"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-
-            <div className="mt-5 flex items-center gap-3">
-              {["IG", "FB", "YT"].map((label) => (
+            {/* Social Square Pills */}
+            <div className="mt-7 flex items-center gap-3">
+              {["IG", "in", "YT"].map((label) => (
                 <a
                   key={label}
                   href="#home"
                   aria-label={label}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-[10px] font-bold text-slate-300 transition hover:border-[#7A68EE] hover:bg-[#7A68EE] hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-xs font-bold text-slate-200 transition hover:border-[#B469C9]/60 hover:bg-white/10 hover:text-white"
                 >
                   {label}
                 </a>
@@ -88,125 +95,125 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Column 2: Explore */}
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-2 border-b border-white/10 pb-3">
-              <span className="h-3.5 w-1 rounded-full bg-[#7A68EE]" />
-              <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-[#eeeeee]">
-                Quick Links
-              </h4>
-            </div>
-            <ul className="mt-3 space-y-1.5 text-xs">
-              {[
-                { label: "Home", href: "#home" },
-                { label: "About Us", href: "#about" },
-                { label: "Services", href: "#services" },
-                { label: "Trainers", href: "#trainers" },
-                { label: "Blog", href: "#blog" },
-              ].map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="group flex items-center justify-between rounded-xl px-2.5 py-2 text-slate-400 transition-all duration-200 hover:bg-white/[0.07] hover:text-white"
-                  >
-                    <span className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#7A68EE]/60 transition-all duration-200 group-hover:scale-125 group-hover:bg-[#D7F19E]" />
-                      <span>{link.label}</span>
-                    </span>
-                    <span className="text-[11px] opacity-0 -translate-x-1 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 text-[#9E8FF7]">
-                      &rarr;
-                    </span>
-                  </a>
-                </li>
-              ))}
+            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white">
+              Explore
+            </h4>
+            <ul className="mt-6 space-y-3.5 text-sm text-slate-400">
+              <li>
+                <a href="#home" className="transition hover:text-white">
+                  Home
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="transition hover:text-white">
+                  Services
+                </a>
+              </li>
+              <li>
+                <a href="#trainers" className="transition hover:text-white">
+                  Trainers
+                </a>
+              </li>
+              <li>
+                <a href="#blog" className="transition hover:text-white">
+                  Blog
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Support */}
+          {/* Column 3: Company */}
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-2 border-b border-white/10 pb-3">
-              <span className="h-3.5 w-1 rounded-full bg-[#D7F19E]" />
-              <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-white">
-                Support
-              </h4>
-            </div>
-            <ul className="mt-3 space-y-1.5 text-xs">
-              {["Membership", "Privacy Policy", "Terms of Service", "FAQ"].map(
-                (item) => (
-                  <li key={item}>
-                    <a
-                      href="#contact"
-                      className="group flex items-center justify-between rounded-xl px-2.5 py-2 text-slate-400 transition-all duration-200 hover:bg-white/[0.07] hover:text-white"
-                    >
-                      <span className="flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#D7F19E]/60 transition-all duration-200 group-hover:scale-125 group-hover:bg-[#7A68EE]" />
-                        <span>{item}</span>
-                      </span>
-                      <span className="text-[11px] opacity-0 -translate-x-1 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 text-[#D7F19E]">
-                        &rarr;
-                      </span>
-                    </a>
-                  </li>
-                )
-              )}
+            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white">
+              Company
+            </h4>
+            <ul className="mt-6 space-y-3.5 text-sm text-slate-400">
+              <li>
+                <a href="#about" className="transition hover:text-white">
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a href="#contact" className="transition hover:text-white">
+                  Membership
+                </a>
+              </li>
+              <li>
+                <a href="#contact" className="transition hover:text-white">
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a href="#contact" className="transition hover:text-white">
+                  Term &amp; Condition
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Contact Us */}
+          {/* Column 4: Contact Us */}
           <div className="lg:col-span-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
+            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white">
               Contact Us
             </h4>
-            <p className="mt-3 text-xs leading-relaxed text-slate-400">
-              Have a question about memberships or personal coaching? Send us a
-              quick message.
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-slate-400">
+              Drop your details for studio tours, personal coaching, and
+              membership inquiries.
             </p>
-            <form onSubmit={handleSubmit} className="mt-4 space-y-2.5">
-              <input
-                type="text"
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="Your name"
-                className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2 text-xs text-white placeholder:text-slate-500 focus:border-[#7A68EE] focus:outline-none"
-              />
-              <input
-                type="email"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="Your email"
-                className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2 text-xs text-white placeholder:text-slate-500 focus:border-[#7A68EE] focus:outline-none"
-              />
-              <textarea
-                rows={3}
-                value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-                placeholder="How can we help you?"
-                className="w-full resize-none rounded-lg border border-white/15 bg-white/5 px-3.5 py-2 text-xs text-white placeholder:text-slate-500 focus:border-[#7A68EE] focus:outline-none"
-              />
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full rounded-lg bg-[#7A68EE] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#6A57E0] disabled:opacity-60"
-              >
-                {submitting ? "Sending..." : "Send Message"}
-              </button>
+
+            <form onSubmit={handleSubmit} className="mt-6 space-y-3">
+             
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <input
+                  type="text"
+                  value={form.message}
+                  onChange={(e) =>
+                    setForm({ ...form, message: e.target.value })
+                  }
+                  placeholder="How can we help you?"
+                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#B469C9] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="shrink-0 rounded-xl bg-[#B469C9] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#a357b8] disabled:opacity-60"
+                >
+                  {submitting ? "Sending..." : "Send"}
+                </button>
+              </div>
             </form>
+
             {error && (
-              <p className="mt-2 text-[11px] font-medium text-rose-400">
+              <p className="mt-3 text-xs font-medium text-rose-400">
                 {error}
               </p>
             )}
-            {sent && (
-              <p className="mt-2 text-[11px] font-medium text-emerald-400">
+            {sent ? (
+              <p className="mt-3 text-xs font-medium text-emerald-400">
                 Message sent! Saved successfully.
+              </p>
+            ) : (
+              <p className="mt-3 text-xs text-slate-500">
+                No spam. Just direct coach replies and studio updates.
               </p>
             )}
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-[11px] text-slate-500 sm:flex-row">
-          <p>&copy; 2026 FITNEZZ Club. All rights reserved.</p>
-          <p>Designed for modern fitness communities.</p>
+        {/* Bottom Divider & Copyright Bar */}
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-xs text-slate-500 sm:flex-row">
+          <p>&copy; 2026 FITNEZZ. Crafted for motion over stasis.</p>
+          <p>
+            Need a custom workout plan?{" "}
+            <a
+              href="#contact"
+              className="font-semibold text-white underline underline-offset-4 transition hover:text-[#B469C9]"
+            >
+              Request a coach call
+            </a>
+          </p>
         </div>
       </div>
     </footer>

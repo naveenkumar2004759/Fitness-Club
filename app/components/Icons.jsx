@@ -95,3 +95,92 @@ export function AwardIcon({ className = "w-5 h-5" }) {
     </svg>
   );
 }
+
+export function TrainerWalkIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <circle cx="12" cy="4.5" r="2" />
+      <path d="M13.5 8.5h-3a1.5 1.5 0 0 0-1.4 1l-1.8 4.2a1 1 0 0 0 1.8.8l1.2-2.7v3.7l-1.6 5a1 1 0 0 0 1.9.6l1.4-4.2 1.4 4.2a1 1 0 0 0 1.9-.6l-1.6-5v-3.7l1.2 2.7a1 1 0 0 0 1.8-.8l-1.8-4.2a1.5 1.5 0 0 0-1.4-1z" />
+    </svg>
+  );
+}
+
+export function NutritionBowlIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 13h16a8 8 0 0 1-16 0Z" fill="currentColor" fillOpacity="0.15" />
+      <path d="M3 13h18" />
+      <path d="M5 13a7 7 0 0 0 14 0" />
+      <path d="M9 19h6" />
+      <circle cx="9.5" cy="9.5" r="2" />
+      <path d="M14 10c0-2 1.5-3.5 3.5-3.5-.2 2-1.5 3.5-3.5 3.5Z" />
+      <path d="M12 7V5" />
+    </svg>
+  );
+}
+
+export function GymRackIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 4v16" />
+      <path d="M8 20h8" />
+      <path d="M5 7h14" />
+      <path d="M7 7v5" />
+      <path d="M17 7v5" />
+      <rect x="5" y="12" width="4" height="3" rx="1" />
+      <rect x="15" y="12" width="4" height="3" rx="1" />
+    </svg>
+  );
+}
+
+export function ShowerIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 4h4a4 4 0 0 1 4 4v1" />
+      <path d="M8 12h8l-1.5-3h-5L8 12Z" fill="currentColor" fillOpacity="0.15" />
+      <path d="M9 16v1M12 15v2M15 16v1M10.5 19v1M13.5 19v1" />
+    </svg>
+  );
+}
+
+export function LockerIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="5" y="4" width="14" height="16" rx="2.5" />
+      <rect x="8" y="8" width="8" height="8" rx="1.5" />
+      <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+      <path d="M9 20v1M15 20v1" />
+    </svg>
+  );
+}
+
+export function CommunityGroupIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <circle cx="12" cy="8" r="2.3" />
+      <path d="M8.5 16.5c0-2 1.6-3.5 3.5-3.5s3.5 1.5 3.5 3.5v1H8.5v-1Z" />
+      <circle cx="6.2" cy="9.5" r="1.7" />
+      <path d="M3.5 16.5c0-1.5 1.2-2.7 2.7-2.7.5 0 1 .1 1.4.4-.5.7-.8 1.5-.8 2.3H3.5Z" />
+      <circle cx="17.8" cy="9.5" r="1.7" />
+      <path d="M17.2 16.5c0-.8-.3-1.6-.8-2.3.4-.3.9-.4 1.4-.4 1.5 0 2.7 1.2 2.7 2.7h-3.3Z" />
+    </svg>
+  );
+}
+
+export function ThumbsUpIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M7 10v12" />
+      <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
+    </svg>
+  );
+}
+
+export function ChartGrowthIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 3v18h18" />
+      <path d="m19 9-5 5-4-4-3 3" />
+    </svg>
+  );
+}

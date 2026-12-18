@@ -1,88 +1,104 @@
 import Reveal from "./Reveal";
 import {
-  ClipboardIcon,
-  DumbbellIcon,
-  HeartPulseIcon,
-  ShieldCheckIcon,
-  SparklesIcon,
-  UsersIcon,
+  CommunityGroupIcon,
+  GymRackIcon,
+  LockerIcon,
+  NutritionBowlIcon,
+  ShowerIcon,
+  TrainerWalkIcon,
 } from "./Icons";
 
 const FACILITIES = [
   {
-    title: "Top Trainers",
+    title: "1 - 1 Trainer",
     description:
-      "Train with certified fitness professionals dedicated to guiding every rep and milestone.",
-    Icon: UsersIcon,
+      "Personalized training tailored to your goals, with full attention from a certified expert to maximize results",
+    tint: "bg-[#EAE6FA]",
+    Icon: TrainerWalkIcon,
   },
   {
-    title: "Personal Plan",
+    title: "Nutrition Plan",
     description:
-      "Custom workout and recovery schedules tailored specifically to your body and lifestyle.",
-    Icon: ClipboardIcon,
+      "Get a diet plan that adapts to your lifestyle, food preferences, medical conditions, and fitness targets.",
+    tint: "bg-[#DCFCE7]",
+    Icon: NutritionBowlIcon,
   },
   {
-    title: "Modern Equipment",
+    title: "Exclusive Instruments",
     description:
-      "Access state-of-the-art strength machines, free weights, and smart cardio zones.",
-    Icon: DumbbellIcon,
+      "Fully equipped with the latest smart technology to deliver precise, high-quality output and results",
+    tint: "bg-[#FEF9C3]",
+    Icon: GymRackIcon,
   },
   {
-    title: "Diverse Classes",
+    title: "Shower Facility",
     description:
-      "From high-energy HIIT to calming mobility sessions, join classes that keep you motivated.",
-    Icon: SparklesIcon,
+      "Clean, private, and fully equipped showers with hot water and premium amenities for your comfort",
+    tint: "bg-[#E0F2FE]",
+    Icon: ShowerIcon,
   },
   {
-    title: "Free Nutrition",
+    title: "Personal Locker",
     description:
-      "Balanced meal guidance and macro tips from sports nutritionists to fuel your progress.",
-    Icon: HeartPulseIcon,
+      "Keep your belongings safe and accessible with our secure personal lockers featuring smart lock access.",
+    tint: "bg-[#FFE4E6]",
+    Icon: LockerIcon,
   },
   {
-    title: "Clean Environment",
+    title: "Fitness Community",
     description:
-      "Sanitized training floors, fresh air circulation, and spotless locker rooms every day.",
-    Icon: ShieldCheckIcon,
+      "A motivating global fitness community with expert trainers, group workouts, and modern facilities.",
+    tint: "bg-[#F1F5F9]",
+    Icon: CommunityGroupIcon,
   },
 ];
 
 export default function FacilitiesSection() {
   return (
-    <section className="relative overflow-hidden bg-white py-20 md:py-24">
-      {/* Subtle background glow & dots */}
-      <div className="pointer-events-none absolute -top-20 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[#7A68EE]/[0.06] blur-3xl" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-72 w-72 rounded-full bg-[#D7F19E]/20 blur-3xl" />
-      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-        <Reveal className="max-w-xl text-left">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7A68EE]">
-            What We Offer
+    <section className="relative overflow-hidden bg-white py-16 md:py-20">
+      <div className="relative mx-auto max-w-[1260px] px-5 sm:px-8 lg:px-12">
+        {/* Centered Header */}
+        <Reveal className="mx-auto max-w-xl text-center">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#544594]">
+            Why Choose Us
           </p>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#111827] sm:text-4xl">
             Top Facilities
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-500">
-            Everything you need under one roof to stay consistent, energized, and
-            on track toward your healthiest self.
+          <p className="mt-2.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+            Discover a wide range of premium amenities designed to enhance your
+            workout experience and support your fitness goals perfectly.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {FACILITIES.map(({ title, description, Icon }, idx) => (
-            <Reveal key={title} delay={idx * 70}>
-              <div className="group relative h-full overflow-hidden rounded-2xl border border-slate-100 bg-white p-7 shadow-[0_8px_30px_rgb(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#7A68EE]/25 hover:shadow-[0_14px_35px_rgb(122,104,238,0.1)]">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#F2F0FC] text-[#7A68EE] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#7A68EE] group-hover:text-white">
-                  <Icon className="h-5 w-5" />
+        {/* 3x2 Staggered Grid */}
+        <div className="mx-auto mt-14 grid max-w-[1260px] gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:pb-6">
+          {FACILITIES.map(({ title, description, tint, Icon }, idx) => (
+            <Reveal
+              key={title}
+              delay={idx * 70}
+              className={idx === 1 || idx === 4 ? "lg:translate-y-4" : ""}
+            >
+              <div className="group relative h-full overflow-hidden rounded-3xl border border-slate-100 bg-white p-8 sm:p-9 shadow-[0_10px_35px_rgb(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl">
+                {/* Rotated pastel backdrop + white icon box */}
+                <div className="relative inline-flex h-14 w-14 items-center justify-center">
+                  <span
+                    className={`absolute inset-0 rotate-6 rounded-2xl ${tint} transition-transform duration-300 group-hover:rotate-12`}
+                  />
+                  <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#111827] shadow-sm">
+                    <Icon className="h-6 w-6" />
+                  </span>
                 </div>
-                <h3 className="mt-5 text-base font-bold text-[#111827]">
+
+                <h3 className="mt-6 text-lg font-bold text-[#111827]">
                   {title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-500 sm:text-sm">
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-500">
                   {description}
                 </p>
 
                 {/* Subtle watermark icon */}
-                <Icon className="pointer-events-none absolute -bottom-3 -right-3 h-20 w-20 text-slate-100 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />
+                <Icon className="pointer-events-none absolute -bottom-3 -right-3 h-24 w-24 text-slate-100 transition-transform duration-300 group-hover:scale-110" />
               </div>
             </Reveal>
           ))}
