@@ -8,33 +8,13 @@ export default function Footer() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
 
-    setSubmitting(true);
     setError("");
-    setSent(false);
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Failed to send message");
-      }
-
-      setSent(true);
-      setForm({ name: "", email: "", message: "" });
-    } catch (err) {
-      setError(err.message || "Something went wrong.");
-    } finally {
-      setSubmitting(false);
-    }
+    setSent(true);
+    setForm({ name: "", email: "", message: "" });
   }
 
   return (
